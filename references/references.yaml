@@ -1,0 +1,55 @@
+task_id: T000129
+generated_at: '2026-08-30T21:34:59Z'
+selection_policy: provided_source_plus_supporting_literature
+citation_threshold: 100
+papers:
+- id: WB1986
+  title: Autobiographical memory in suicide attempters
+  authors: []
+  year: 1986
+  journal: Journal of Abnormal Psychology
+  doi_or_url: https://ora.ox.ac.uk/objects/uuid%3A4644b8b3-cd7e-4f9c-a448-170d0bce92e5
+  citation_count: 0
+  is_high_impact: false
+  open_access: false
+  used_for:
+  - primary_protocol_source
+  - task_workflow
+  - stimulus_specification
+  - timing_parameters
+  parameter_bindings: {}
+  notes: Provided source read first; Oxford abstract available, full methods unavailable.
+    No exact replication claim.
+- id: W2005
+  title: Autobiographical Memory Test unpublished scoring manual, reproduced in Broxon2018
+    Appendix C
+  authors: []
+  year: 2005
+  journal: Author manual
+  doi_or_url: https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=case1530808200432709&disposition=inline
+  citation_count: 0
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - cue order
+  - 60s
+  - human categories
+  parameter_bindings: {}
+  notes: Author manual read pp55-57. Citation count not queried;0 is unknown metadata
+    sentinel, not asserted zero citations.
+- id: J2009
+  title: A preliminary investigation of the effect of hypomanic personality on the
+    specificity and speed of autobiographical memory recall
+  authors: []
+  year: 2009
+  journal: Memory
+  doi_or_url: https://doi.org/10.1080/09658210903387513
+  citation_count: 0
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - verbal latency distinction
+  - procedure
+  parameter_bindings: {}
+  notes: Primary empirical report methods accessed on publisher page; citation count
+    not queried.

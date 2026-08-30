@@ -1,0 +1,2 @@
+[INFO] Output directory already exists: ./outputs/human
+PASS human-mode startup/ID/nullcontext reached native initialization; GUI not exercised by this smoke.

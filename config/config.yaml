@@ -1,0 +1,333 @@
+subinfo_fields:
+- name: subject_id
+  type: int
+  constraints:
+    min: 100000
+    max: 999999
+    digits: 6
+subinfo_mapping:
+  subject_id: 匿名数字代号（6位）
+  Participant Information: 匿名参与信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: '{field} 输入无效'
+window:
+  size:
+  - 1280
+  - 800
+  units: pix
+  screen: 0
+  bg_color: white
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+task:
+  task_name: Autobiographical Memory Task
+  save_path: ./outputs/human
+  language: Chinese
+  voice_enabled: false
+  voice_name: zh-CN-YunyangNeural
+  total_blocks: 2
+  total_trials: 12
+  conditions:
+  - practice_car
+  - practice_tree
+  - happy
+  - sorry
+  - safe
+  - angry
+  - interested
+  - clumsy
+  - successful
+  - hurt
+  - surprised
+  - lonely
+  practice_conditions:
+  - practice_car
+  - practice_tree
+  formal_conditions:
+  - happy
+  - sorry
+  - safe
+  - angry
+  - interested
+  - clumsy
+  - successful
+  - hurt
+  - surprised
+  - lonely
+  condition_weights: null
+  key_list:
+  - space
+  - f2
+  - f8
+  continue_key: space
+  submit_key: f2
+  skip_key: f8
+  seed_mode: same_across_sub
+  overall_seed: 129031
+  response_mode: text
+  entry_multiline: true
+  hide_cursor: false
+  delta: 0.0
+  cue_words:
+    practice_car: 汽车
+    practice_tree: 树
+    happy: 快乐
+    sorry: 遗憾
+    safe: 安全
+    angry: 生气
+    interested: 感兴趣
+    clumsy: 笨拙
+    successful: 成功
+    hurt: 受伤害
+    surprised: 惊喜
+    lonely: 孤独
+  cue_valence:
+    practice_car: neutral
+    practice_tree: neutral
+    happy: positive
+    sorry: negative
+    safe: positive
+    angry: negative
+    interested: positive
+    clumsy: negative
+    successful: positive
+    hurt: negative
+    surprised: positive
+    lonely: negative
+  material_version: amt-zh-original-v1
+  participant_id_error: 请输入研究者分配的六位数字代号（首位非零），不要输入个人信息。
+timing:
+  retrieval_duration: 60.0
+  entry_duration: 60.0
+  saved_duration: 0.6
+stimuli:
+  privacy:
+    type: text
+    font: SimHei
+    text: '自传体记忆任务：参与前请阅读
+
+
+      情绪词可能唤起不愉快的经历；不必回忆创伤或敏感事件。
+
+      你可以选择普通生活事件，任何题目都能按 F8 跳过，无惩罚。
+
+      如果感到不适，可以随时停止；不需要解释原因。
+
+
+      只用研究者分配的数字代号，不要填写姓名、邮箱、地址。
+
+      叙述也请勿写真实姓名、单位、精确日期或可识别身份的细节。
+
+      本任务不会给出心理诊断或临床评分。
+
+      数据只保存在本机；浏览器导出需要你主动点击。
+
+      共享电脑上请妥善保管或删除导出的文件。
+
+
+      愿意继续时按空格；不愿参与可关闭窗口。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  instruction:
+    type: text
+    font: SimHei
+    text: '怎样回忆
+
+
+      看到词语后，请想起它让你联想到的一次亲身经历。
+
+      事情可以很普通、很久以前，也可以是近期发生的。
+
+      请尽量选择一次发生在特定时间和地点、一天内结束的事件。
+
+      每个词尽量回忆不同的事件，不需要精确日期或地点名称。
+
+
+      “有一次傍晚在公园，我把落下的伞找回来了”是一次事件。
+
+      “我常常在公园散步”是重复的一类事件；
+
+      “我在外地生活的那几年”是延续多天的一段经历。
+
+
+      先在 60 秒内回忆，想起后按空格；然后有另 60 秒写下内容。
+
+      写完按 F2 提交；回车仅用于编辑。F8 可跳过并清空本题文字。
+
+      先练习两题，再做十题。请确认中文输入方式可用。按空格继续。'
+    color: black
+    height: 25
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  ready:
+    type: text
+    font: SimHei
+    text: '下一题
+
+
+      可以在这里休息。
+
+      准备好后按空格，开始回忆。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  cue:
+    type: text
+    font: SimHei
+    text: '{cue_word}'
+    color: black
+    height: 44
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 180
+  retrieval_hint:
+    type: text
+    font: SimHei
+    text: '请回忆一次与这个词有关的亲身事件
+
+      想起后按空格，接着写下来'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 20
+  privacy_hint:
+    type: text
+    font: SimHei
+    text: 最多 60 秒；不愿回忆可按 F8 跳过，无惩罚
+    color: black
+    height: 22
+    wrapWidth: 1080
+    pos:
+    - 0
+    - -210
+  entry_cue:
+    type: text
+    font: SimHei
+    text: '{cue_word}'
+    color: black
+    height: 40
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 270
+  entry_hint:
+    type: text
+    font: SimHei
+    text: 写下你刚才想起的事件，不要填写可识别身份的细节
+    color: black
+    height: 24
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 205
+  editor:
+    type: textbox
+    text: ''
+    font: SimHei
+    color: black
+    pos:
+    - 0
+    - -10
+    size:
+    - 1050
+    - 280
+    letterHeight: 26
+    alignment: left
+    editable: true
+    fillColor: white
+    borderColor: '#777777'
+    borderWidth: 1
+    autoLog: false
+  entry_footer:
+    type: text
+    font: SimHei
+    text: 另有 60 秒；F2 提交 · 回车编辑 · F8 跳过并清空本题
+    color: black
+    height: 22
+    wrapWidth: 1080
+    pos:
+    - 0
+    - -220
+  saved:
+    type: text
+    font: SimHei
+    text: 本题结束。
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  practice_check:
+    type: text
+    font: SimHei
+    text: '练习后自查
+
+
+      刚才写的是一次发生在某时某地、一天内结束的亲身事件吗？
+
+      重复发生的一类事情，或持续多天的一段经历，与一次事件不同。
+
+
+      系统不会判断内容，也不要求你透露敏感细节。
+
+      如果仍不清楚，请先向研究者询问；准备好后按空格继续。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  good_bye:
+    type: text
+    font: SimHei
+    text: '任务结束，谢谢参与。
+
+
+      此处不显示特异性得分或心理诊断。
+
+      文字需要由经培训的人工独立编码。
+
+
+      数据仅在本机；浏览器中可主动下载，再妥善保存。
+
+      按空格继续至结束／本地导出页面。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+triggers:
+  map:
+    experiment_start: 1
+    retrieval_onset: 20
+    ready_response: 21
+    retrieval_skip: 22
+    retrieval_timeout: 23
+    entry_onset: 30
+    entry_submit: 31
+    entry_skip: 32
+    entry_timeout: 33
+    saved_onset: 40
+    experiment_end: 99
+  driver:
+    type: mock
+  policy:
+    strict: false
+  timing:
+    post_delay_s: 0.0

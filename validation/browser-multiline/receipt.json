@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "synthetic_only": true,
+  "synthetic_fixture_field_explanation": "Normal browser mode sets this field false; exclusively invented software-test narratives were entered. Downloads unmodified.",
+  "runtime_base": "4d866ff003f6d3dc5bca3409b2c73b53f622d884",
+  "runtime_patch": "approved opt-in TextBoxStimSpec.multiline; final published commit appended separately",
+  "protocol": "Canonical12items, no config/time shortening; targeted practice1 multilineF2, practice2 multilineF8, remaining10formalF8. Baseline separate12item session covers natural60s timeouts.",
+  "real_enter_insertion": true,
+  "visual_wrapping_and_scroll": true,
+  "f2_newline_preserved_raw_json_csv": true,
+  "f8_multiline_sentinel_absent_all_formats": true,
+  "rows": 12,
+  "specificity_all_null": true,
+  "source_config_sha256": "aeb7fba88733e8a657dc768ac78c668c8e8e40a1ca38cdc16b66c52e6638bff4",
+  "actual_downloads": [
+    {
+      "filename": "H000129-autobiographical-memory-task_raw (1).jsonl",
+      "sha256": "fb152bc60121f2f5e677d179c4d426d5d2058d41e3e4d5f23a0f23d65bce20fe",
+      "bytes": 59186
+    },
+    {
+      "filename": "H000129-autobiographical-memory-task_reduced (1).csv",
+      "sha256": "18d2392a8ab6ff16c08d0f52e75cee4bb7de9251ac87a08199090389f758c7f1",
+      "bytes": 21966
+    },
+    {
+      "filename": "H000129-autobiographical-memory-task_reduced (1).json",
+      "sha256": "42591cc3b831b4d393c0114c45b6b5704b4a517d6767b2e6088401f9352ddd7a",
+      "bytes": 92384
+    }
+  ],
+  "browser_tool_limitation": "Read-only locator.evaluate timed out twice; screenshots and actual downloaded values establish multiline behavior instead. No page-state/clock mutation.",
+  "console_errors": "No new errors in post-fix session; historical invalid-ID error at2026-08-30T21:55:58Z is expected.",
+  "published_runtime_commit": "6a03630aa2bb11e532caa87cba06dc147fb21bde"
+}

@@ -1,0 +1,11 @@
+test_human_registration_reaches_native_initialization (test_human_startup.HumanStartup) ... ok
+test_coding_blinding_disagreement_denominators (test_protocol.ProtocolTests) ... ok
+test_csv_json_boolean_alignment (test_protocol.ProtocolTests) ... ok
+test_outcome_privacy_timing_and_no_classifier (test_protocol.ProtocolTests) ... ok
+test_pseudonym_contract (test_protocol.ProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.039s
+
+OK
+[INFO] Output directory already exists: ./outputs/human

@@ -1,0 +1,91 @@
+{
+  "status": "pass_baseline_with_multiline_defect",
+  "synthetic_only": true,
+  "synthetic_fixture_field_explanation": "Normal browser execution sets synthetic_fixture=false; the tester entered exclusively invented software-validation narratives. Actual downloaded files remain unmodified. No participant data.",
+  "runtime_base": "62effb06c5a7a0f6b7bef7bb92ba7f8b1fd016ee",
+  "rows": 12,
+  "conditions_and_statuses": [
+    {
+      "condition": "practice_car",
+      "acquisition_status": "submitted"
+    },
+    {
+      "condition": "practice_tree",
+      "acquisition_status": "skipped"
+    },
+    {
+      "condition": "happy",
+      "acquisition_status": "submitted"
+    },
+    {
+      "condition": "sorry",
+      "acquisition_status": "skipped"
+    },
+    {
+      "condition": "safe",
+      "acquisition_status": "retrieval_timeout"
+    },
+    {
+      "condition": "angry",
+      "acquisition_status": "entry_timeout_text"
+    },
+    {
+      "condition": "interested",
+      "acquisition_status": "submitted_empty"
+    },
+    {
+      "condition": "clumsy",
+      "acquisition_status": "submitted"
+    },
+    {
+      "condition": "successful",
+      "acquisition_status": "submitted"
+    },
+    {
+      "condition": "hurt",
+      "acquisition_status": "skipped"
+    },
+    {
+      "condition": "surprised",
+      "acquisition_status": "submitted"
+    },
+    {
+      "condition": "lonely",
+      "acquisition_status": "submitted"
+    }
+  ],
+  "unique_skip_sentinel": "SYNTHETIC129_DISCARD_SECRET_8C2",
+  "sentinel_absent_all_formats": true,
+  "submitted_chinese_preserved_all_formats": true,
+  "all_specificity_null": true,
+  "actual_downloads": [
+    {
+      "filename": "H000129-autobiographical-memory-task_raw.jsonl",
+      "sha256": "5ac9379c5bc6db3a6f718388850ec6e085fdb9b7db64bbe90b5f7f7ed05625f7",
+      "bytes": 66900
+    },
+    {
+      "filename": "H000129-autobiographical-memory-task_reduced.csv",
+      "sha256": "7976542041711abfdd4272a4e87dcd3f3a6e63d2bad867d9e686538891539485",
+      "bytes": 23455
+    },
+    {
+      "filename": "H000129-autobiographical-memory-task_reduced.json",
+      "sha256": "d90d8344ef135224310f6cb4e0a42dd185bc61096967af40df7135bbc6322bbb",
+      "bytes": 104630
+    }
+  ],
+  "observed_limitation": "Single-line input: Enter did not submit but could not insert newline; resolved only after separately validated opt-in multiline patch.",
+  "natural_timeout_observations": [
+    {
+      "condition": "safe",
+      "retrieval_close_time": 60.001299999952316,
+      "entry_close_time": null
+    },
+    {
+      "condition": "angry",
+      "retrieval_close_time": 0.08829999995231629,
+      "entry_close_time": 60.00120000004768
+    }
+  ]
+}

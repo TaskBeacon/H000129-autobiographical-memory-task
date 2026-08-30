@@ -1,0 +1,34 @@
+[taps-validate] task=E:\Taskbeacon\T000129-autobiographical-memory-task contracts=v0.2.0
++ [PASS] taskbeacon
++ [PASS] required_files
+! [WARN] gitignore
+  - WARN: .gitignore missing recommended ignore rule group 'pytest_cache' (any of: ['.pytest_cache/', '/.pytest_cache/'])
+  - WARN: .gitignore missing recommended ignore rule group 'mypy_cache' (any of: ['.mypy_cache/', '/.mypy_cache/'])
+  - WARN: .gitignore missing recommended ignore rule group 'venv' (any of: ['.venv/', '/.venv/', 'venv/', '/venv/'])
+  suggestion: Add recommended .gitignore housekeeping rules for cleaner task repos.
+! [WARN] config_base
+  - WARN: Missing recommended nested key: task.trial_per_block
+  - WARN: Missing recommended value: task.trial_per_block
+  suggestion: Improve config/config.yaml to include recommended QA/sim metadata for better auditability.
++ [PASS] config_qa
++ [PASS] config_scripted_sim
++ [PASS] config_sampler_sim
++ [PASS] responder_plugin
++ [PASS] runtime_main
+! [WARN] responder_context
+  - WARN: Missing recommended trial context field argument: task_factors=
+  - WARN: No recommended phase tokens found (any): ['choice', 'cue', 'decision', 'feedback', 'fixation', 'iti', 'reach', 'response', 'target']; got ['entry', 'practice_check', 'ready', 'retrieval', 'saved']
+  suggestion: Include condition/block/task_factors context for richer simulation and audits.
+! [WARN] readme_meta
+  - WARN: Missing recommended README subsection heading: ### a. Subject Info
+  - WARN: Missing recommended README subsection heading: ### b. Window Settings
+  - WARN: Missing recommended README subsection heading: ### c. Stimuli
+  - WARN: Missing recommended README subsection heading: ### d. Timing
+! [WARN] changelog
+  - WARN: Missing recommended changelog section: Changed
+  - WARN: Missing recommended changelog section: Fixed
++ [PASS] reference_artifacts
+! [WARN] artifacts
+  - WARN: outputs/sim not found; sim artifact checks skipped.
+  suggestion: Run representative QA/sim sessions so artifact conventions are exercised.
+[taps-validate] summary: PASS=8 WARN=6 FAIL=0

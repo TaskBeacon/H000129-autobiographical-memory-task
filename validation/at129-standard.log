@@ -1,0 +1,7 @@
+[task-build] task=E:\Taskbeacon\T000129-autobiographical-memory-task
+[task-build] PASS
+[task-build] WARN
+  - README.md missing recommended heading: ### a. Subject Info
+  - README.md missing recommended heading: ### b. Window Settings
+  - README.md missing recommended heading: ### c. Stimuli
+  - README.md missing recommended heading: ### d. Timing

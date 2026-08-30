@@ -1,0 +1,23 @@
+id: H000129
+slug: autobiographical-memory-task
+title: Autobiographical Memory Task
+acquisition: behavior
+variant: html
+license: MIT
+language: Chinese
+canonical: false
+cognitive_domain:
+- autobiographical-memory
+- memory-specificity
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+  entrypoint: main.ts
+evidence:
+- https://doi.org/10.1037//0021-843x.95.2.144
+maintainer:
+- TaskBeacon

@@ -1,0 +1,3 @@
+# Preserve exact downloaded validation bytes and their recorded SHA256 hashes.
+/validation/browser-baseline/* -text
+/validation/browser-multiline/* -text
