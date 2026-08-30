@@ -118,4 +118,5 @@ Web runner: https://taskbeacon.github.io/psyflow-web/?task=H000129-autobiographi
 See transfer_node.md for integration and exact alignment. No local H app shell.
 
 The editor supports line breaks and wrapping; Return edits, F2 submits. task.entry_multiline=true records native TextBox2 behavior and opts into the shared browser textarea through the public StimBank API. Validation artifacts document the initial single-line defect and subsequent correction separately.
-`nReproducible scoped checks and exact runtime setup: see [validation/README.md](validation/README.md).
+
+Reproducible scoped checks and exact runtime setup: see [validation/README.md](validation/README.md).
