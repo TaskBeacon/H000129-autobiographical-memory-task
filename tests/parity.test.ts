@@ -16,6 +16,33 @@ describe('AMT129 parity/privacy contract',()=>{
     expect(validParticipantId('900129')).toBe(true);expect(validParticipantId(900129)).toBe(true);
     for(const value of ['name','a@b.com','９００１２９','000129',129,'900129.1'])expect(validParticipantId(value)).toBe(false);
   });
+  it('distinguishes the demo button from a manually entered identical pseudonym',()=>{
+    for(const demo of [false,true]){
+      const s=TaskSettings.from_dict(config.task_config);
+      s.add_subinfo({subject_id:100000,...(demo?{preview_mode:'demo'}:{})});
+      s.triggers=config.trigger_config;
+      const rows=buildTrials(s,new StimBank(config.stim_config)).filter(t=>!t.exclude_from_reduced);
+      expect(s.block_seed).toEqual([129031,129031]);
+      for(const trial of rows)expect(trial.trial_state).toMatchObject({participant_id:'100000',subject_id:100000,
+        synthetic_fixture:demo,run_mode:demo?'demo':'human',schedule_seed:129031});
+    }
+  });
+  it('rejects fixture answers, missing practice, reordered cues, timing and key drift',()=>{
+    for(const patch of [{synthetic_text:{happy:'fixture'}},{practice_conditions:[]},{entry_duration:.7},
+        {skip_key:'f2'},{formal_conditions:[...settings.formal_conditions as string[]].reverse()},
+        {cue_valence:{...settings.cue_valence as object,happy:'negative'}}]){
+      const s=Object.assign(TaskSettings.from_dict(config.task_config),{subject_id:'900129'},patch);
+      expect(()=>buildTrials(s,new StimBank(config.stim_config))).toThrow();
+    }
+    expect(text).toContain('超时保留草稿');
+  });
+  it('retains submitted text but omits invalid or orphaned latencies',()=>{
+    for(const rt of [NaN,Infinity,-1,60.1,true,'1']){
+      expect(acquisitionOutcome('space',rt,'f2',rt,'测试')).toMatchObject({
+        acquisition_status:'submitted',response_text:'测试',retrieval_ready_rt_s:null,entry_submit_rt_s:null});
+    }
+    expect(acquisitionOutcome(null,null,'f2',1,'测试')).toMatchObject({response_text:'',entry_submit_rt_s:null});
+  });
   it('keeps identical canonical config and12-trial sequential schedule',()=>{
     expect(text).toBe(fs.readFileSync(`${source}/config/config.yaml`,'utf8'));
     expect(formal.map(t=>t.condition)).toEqual(['happy','sorry','safe','angry','interested','clumsy','successful','hurt','surprised','lonely']);
@@ -50,8 +77,8 @@ describe('AMT129 parity/privacy contract',()=>{
   it('actual shared runtime exports scrub F8 and preserve submitted Chinese in all3 formats',async()=>{
     const display=document.createElement('div');document.body.appendChild(display);
     const cloned=TaskSettings.from_dict(config.task_config) as TaskSettings & Record<string,unknown>;
-    Object.assign(cloned,{triggers:config.trigger_config,subject_id:'900129',practice_conditions:[],formal_conditions:['happy','sorry'],retrieval_duration:.4,entry_duration:.4,saved_duration:.01});
-    const bank=new StimBank(config.stim_config),plan=buildTrials(cloned,bank).filter(t=>t.block_id==='formal');
+    Object.assign(cloned,{triggers:config.trigger_config,subject_id:'900129'});
+    const bank=new StimBank(config.stim_config),plan=buildTrials(cloned,bank).filter(t=>t.block_id==='formal').slice(0,2);
     const seen=new WeakSet<Element>();let entries=0;
     const timer=window.setInterval(()=>{
       const stage=display.querySelector<HTMLElement>('[data-psyflow-unit-label]');if(!stage||seen.has(stage))return;
@@ -73,7 +100,7 @@ describe('AMT129 parity/privacy contract',()=>{
       expect(result.reduced_rows[1].response_text).toBe('合成测试：一次傍晚在公园找回伞。\n合成第二行');
       expect(JSON.parse(result.reduced_json)[1].response_text).toBe('合成测试：一次傍晚在公园找回伞。\n合成第二行');
       expect(result.reduced_csv).toContain('合成测试：一次傍晚在公园找回伞。\n合成第二行');
-      const raw=result.raw_rows.find(r=>r.trial_id===1&&r.unit_label==='entry')!;expect(raw.extra_data.response_text).toBe('');
+      const raw=result.raw_rows.find(r=>r.trial_id===plan[0].trial_id&&r.unit_label==='entry')!;expect(raw.extra_data.response_text).toBe('');
     }finally{window.clearInterval(timer);display.remove();}
   });
 });

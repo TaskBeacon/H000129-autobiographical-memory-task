@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Unreleased – 2026-12-12
+
+### Changed
+- Disclose deadline draft retention before participation and at the editor.
+- Check AMT sequence, cue valence, keys and full research timings before trials.
+
+### Fixed
+- Record pseudonym, mode and fixed seed in each row. Exclude invalid derived latencies.
+- Reject mixed run modes, retained skipped text and malformed private coding links.
+
 ## [0.1.0] - 2026-08-31
 
 ### Added

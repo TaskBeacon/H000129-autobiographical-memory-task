@@ -14,7 +14,9 @@ A response describing an extended period and then clearly selecting one occurren
 
 Runtime leaves all content scores null. Nonblank text saved at the writing deadline is eligible for coding but is explicitly entry_timeout_text, not submitted. Practices are excluded. Empty submissions, retrieval timeout and empty writing timeout are acquisition omissions, not automatically semantic_nonmemory. Voluntary skips are excluded from the attempted denominator and reported separately. Classifiable proportions condition on four interpretable human classes; per-attempted proportions include omissions and become null while any attempted response is disputed or uncodable. Always report presented/skip/attempted/missing/unresolved counts alongside proportions, including valence strata. All-skip/zero denominators yield null, never zero.
 
-Run locally:
+Separate participant runs from QA, simulated or demo data before coding. The current script checks the run mode against the fixture flag and rejects mixed modes in one batch. Legacy rows lack a reliable mode marker and require an independent provenance check. Verify that a participant file is complete before interpreting its denominator. Private linkage retains the original rows, including practice text. Never distribute this file to raters.
+
+To run locally, replace the input path with the actual reduced CSV or JSON file.
 
 ```console
 python scripts/coding.py prepare --input outputs/human/reduced.csv --out outputs/private-coding

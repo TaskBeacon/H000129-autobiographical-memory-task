@@ -1,5 +1,6 @@
 """Offline AMT coding: original rubric, no content classifier or network calls."""
 import argparse,copy,csv,json,secrets,random
+from math import isfinite
 from pathlib import Path
 CATEGORIES=('specific','categorical','extended','semantic_nonmemory','uncodable')
 STATUSES=('submitted','submitted_empty','entry_timeout_text','entry_timeout_empty','retrieval_timeout','skipped')
@@ -9,7 +10,8 @@ def read_rows(path):
     if path.suffix=='.csv':
         with path.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
         for row in rows:
-            for k in ['is_practice','voluntary_skip']:
+            for k in ['is_practice','voluntary_skip','synthetic_fixture']:
+                if k=='synthetic_fixture' and k not in row:continue
                 value=row[k]
                 if value not in ['True','False','true','false']: raise ValueError('invalid boolean '+k)
                 row[k]=value.lower()=='true'
@@ -18,23 +20,44 @@ def read_rows(path):
     else: rows=json.loads(path.read_text(encoding='utf-8-sig'))
     return rows
 
-def prepare(rows):
-    links=[];items=[];seen=set()
+def checked_sources(rows):
+    seen=set()
+    modes=set()
     for row in rows:
         key=(str(row['participant_id']),str(row['trial_id']))
         if key in seen: raise ValueError('duplicate participant/trial')
         seen.add(key)
+        if str(row.get('subject_id',key[0]))!=key[0]:raise ValueError('pseudonym mismatch')
+        mode=row.get('run_mode')
+        if mode is not None and (mode not in ('human','qa','sim','demo') or row.get('synthetic_fixture') is not (mode!='human')):
+            raise ValueError('inconsistent run provenance')
+        modes.add(mode or ('legacy_fixture' if row.get('synthetic_fixture') else 'legacy'))
+        if len(modes)>1:raise ValueError('separate acquisition modes before coding')
         if type(row['is_practice']) is not bool or type(row['voluntary_skip']) is not bool:raise ValueError('bool required')
         status=row['acquisition_status'];text=row['response_text']
         if status not in STATUSES or not isinstance(text,str):raise ValueError('invalid acquisition data')
         if (status=='skipped')!=row['voluntary_skip']:raise ValueError('skip mismatch')
         if status in ('skipped','retrieval_timeout','submitted_empty','entry_timeout_empty') and text.strip():raise ValueError('text in empty/skip row')
         if status in ('submitted','entry_timeout_text') and not text.strip():raise ValueError('missing text')
-        if row['cue_valence'] not in ('positive','negative','neutral'):raise ValueError('invalid valence')
+        if status=='skipped' and (text or row.get('entry_response_text')):raise ValueError('retained skipped text')
+        if row['cue_valence'] not in ('positive','negative','neutral') or (row['cue_valence']=='neutral')!=row['is_practice']:
+            raise ValueError('invalid practice/valence pairing')
+        for field in ('retrieval_ready_rt_s','entry_submit_rt_s'):
+            rt=row.get(field)
+            if rt is None:continue
+            if (type(rt) not in (int,float) or not isfinite(rt) or not 0<=rt<=60 or
+                    status in ('skipped','retrieval_timeout') or
+                    field=='entry_submit_rt_s' and status not in ('submitted','submitted_empty')):
+                raise ValueError('invalid latency for acquisition status')
+        yield row, bool(text.strip()) and not row['is_practice'] and not row['voluntary_skip']
+
+
+def prepare(rows):
+    links=[];items=[]
+    for row,eligible in checked_sources(rows):
         token=secrets.token_hex(12)
-        eligible=bool(text.strip()) and not row['is_practice'] and not row['voluntary_skip']
         links.append(dict(item_id=token,source=copy.deepcopy(row),eligible=eligible))
-        if eligible:items.append(dict(item_id=token,response_text=text,category=None,note=''))
+        if eligible:items.append(dict(item_id=token,response_text=row['response_text'],category=None,note=''))
     random.SystemRandom().shuffle(items)
     packet=dict(schema='amt129-v1',rater_id='',independent_and_blinded=False,items=items)
     return packet,dict(schema='amt129-v1',links=links)
@@ -52,6 +75,11 @@ def validate(linkage,rater):
     return indexed
 
 def finalize(linkage,a,b,adjudication=None):
+    links=linkage['links']
+    if linkage.get('schema')!='amt129-v1' or len({r['item_id'] for r in links})!=len(links):
+        raise ValueError('invalid or duplicate private linkage')
+    for link,(_,eligible) in zip(links,checked_sources(r['source'] for r in links)):
+        if link['eligible'] is not eligible:raise ValueError('eligibility mismatch')
     ra=validate(linkage,a);rb=validate(linkage,b)
     ids=[r['rater_id'].strip().casefold() for r in [a,b]]
     if ids[0]==ids[1]:raise ValueError('two different raters required')

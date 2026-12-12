@@ -4,7 +4,11 @@ type Settings=TaskSettings & Record<string,unknown>;
 export function run_trial(trial:TrialBuilder,condition:string,{settings,stimBank}:{settings:Settings;stimBank:StimBank}):TrialBuilder {
   const cue=(settings.cue_words as Record<string,string>)[condition],triggers=settings.triggers as Record<string,number>;
   const continueKey=String(settings.continue_key),submitKey=String(settings.submit_key),skipKey=String(settings.skip_key);
-  const meta={participant_id:String(settings.subject_id),cue_word:cue,cue_valence:(settings.cue_valence as Record<string,string>)[condition],is_practice:trial.block_id==='practice',material_version:settings.material_version,synthetic_fixture:false};
+  const demo=settings.preview_mode==='demo';
+  const meta={participant_id:String(settings.subject_id),subject_id:Number(settings.subject_id),
+    run_mode:demo?'demo':'human',schedule_seed:settings.overall_seed,synthetic_fixture:demo,
+    cue_word:cue,cue_valence:(settings.cue_valence as Record<string,string>)[condition],
+    is_practice:trial.block_id==='practice',material_version:settings.material_version};
   Object.entries(meta).forEach(([k,v])=>trial.setTrialState(k,v));
   const ready=trial.unit('ready').addStim(stimBank.get('ready'));
   set_trial_context(ready,{trial_id:trial.trial_id,phase:'ready',deadline_s:null,valid_keys:[continueKey],block_id:trial.block_id,condition_id:condition,stim_id:'ready'});

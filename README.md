@@ -7,7 +7,7 @@
 | URL / Repository |https://github.com/TaskBeacon/H000129-autobiographical-memory-task |
 | Short Description |Chinese typed adaptation with private local acquisition and human specificity coding |
 | Created By |TaskBeacon |
-| Date Updated |2026-08-31 |
+| Date Updated |2026-12-12 |
 | PsyFlow Version |43e52fb or newer verified Unicode textbox fix |
 | PsychoPy Version |2025.2.4 (canonical native reference) |
 | Shared Web Runtime |6a03630aa2bb11e532caa87cba06dc147fb21bde or newer with optional multiline textbox support |
@@ -20,6 +20,8 @@
 Recall one personally experienced event for each emotional cue. This typed Chinese adaptation follows the original10-cue AMT structure described in Williams's author manual. It is not an exact1986 replication or a validated clinical instrument. No automatic content score, diagnosis, or normative interpretation is provided.
 
 **Privacy:** emotional cues can evoke upsetting experiences. Participants may use ordinary events, skip with F8 without penalty, or stop. Only a six-digit pseudonym is requested; instructions prohibit names, contact details and identifying narrative details. Responses stay local. Outputs/logs contain sensitive text and must not be committed or uploaded. Browser downloads are voluntary. F8 removes current text from task exports. No audio/video/keystroke transcript or automatic network upload is used.
+
+**Draft retention.** Practice and formal trials retain the current text at the writing deadline even without F2. To discard it, press F8 before the deadline. Only formal nonempty responses go to human raters. The task does not guarantee erasure from operating system input methods or device backups.
 
 ## 2. Task Flow
 
@@ -49,7 +51,7 @@ Recall one personally experienced event for each emotional cue. This typed Chine
 | Controller Logic | Value |
 |---|---|
 | Adaptive control |None |
-| Scheduling |Native BlockUnit sequential configured labels |
+| Scheduling |Web BlockUnit callback returns the fixed configured order |
 
 | Other Logic | Meaning |
 |---|---|
@@ -59,7 +61,9 @@ Recall one personally experienced event for each emotional cue. This typed Chine
 
 ## 3. Configuration Summary
 
-Settings are from `config/config.yaml`, byte-identical to the canonical T task. Open the shared runner URL below and enter a six-digit research pseudonym. This H repository contains task source only: no per-task app shell or Python main.py. For local development, clone it beside psyflow-web, run the shared runner, and select H000129. Tests additionally require the matching canonical T sibling. Browser data remain in memory until explicit local download; no automatic upload.
+Settings are from `config/config.yaml`, byte-identical to the canonical T task. Open the shared runner URL below and enter a six-digit research pseudonym. This H repository contains task source only: no per-task app shell or Python main.py. For local development, clone it beside psyflow-web, run the shared runner, and select H000129. Tests additionally require the matching canonical T sibling. The demo button marks each trial as `demo` even if a human participant uses the same numeric code. The demo records entered text, so use fictional examples. Browser data remain in memory until explicit local download; no automatic upload.
+
+Each reduced row carries the numeric `subject_id`, its six-digit string alias `participant_id`, `run_mode`, `synthetic_fixture` and `schedule_seed`. Both blocks follow a fixed sequence with seed 129031. For research, keep only confirmed human sessions with `run_mode=human` and `synthetic_fixture=false`. Check provenance independently before using older exports. Invalid response times are omitted from derived latency fields. Stage data are preserved.
 
 ### a. Subject Info
 

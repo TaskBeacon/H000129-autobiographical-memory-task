@@ -1,9 +1,10 @@
 import {BlockUnit,StimBank,SubInfo,TaskSettings,TrialBuilder,mountTaskApp,next_trial_id,parsePsyflowConfig,reset_trial_counter,type CompiledTrial} from 'psyflow-web';
 import {run_trial} from './src/run_trial';
-import {validParticipantId} from './src/utils';
+import {prepareProtocol,validParticipantId} from './src/utils';
 type Settings=TaskSettings & Record<string,unknown>;
 export function buildTrials(settings:Settings,stimBank:StimBank):CompiledTrial[]{
   if(!validParticipantId(settings.subject_id))throw new Error(String(settings.participant_id_error));
+  prepareProtocol(settings,stimBank);
   reset_trial_counter();const trials:CompiledTrial[]=[];
   const wait=(id:string)=>{const t=new TrialBuilder({trial_id:id,block_id:id,trial_index:-1,condition:id}).excludeFromReduced();t.unit(id).addStim(stimBank.get(id)).waitAndContinue({keys:[String(settings.continue_key)]});trials.push(t.build());};
   wait('privacy');wait('instruction');
